@@ -1,1 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plans &amp; Sign Up — PocketPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-dot"></span>
+                PocketPulse
+            </a>
+            <nav class="primary-nav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="pricing.html" class="active">Plans &amp; Sign Up</a></li>
+                </ul>
+            </nav>
+            <a href="#signup" class="btn btn-lime">Get Started</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Pricing Tiers -->
+        <section class="section-block animate-in">
+            <div class="container">
+                <div class="section-heading" style="text-align: center;">
+                    <span class="pill-tag">Transparent Tiers</span>
+                    <h2>Choose Your PocketPulse Plan</h2>
+                    <p>Start free and upgrade whenever you need automated multi-bank sync.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="pricing-card">
+                        <div>
+                            <h3>Starter</h3>
+                            <div class="plan-price">$0 <span>/ month</span></div>
+                            <p style="color: var(--text-muted);">For individuals tracking daily cash flow.</p>
+                            <ul class="plan-list">
+                                <li>Up to 2 virtual cards</li>
+                                <li>Manual expense logging</li>
+                                <li>Basic monthly analytics</li>
+                            </ul>
+                        </div>
+                        <a href="#signup" class="btn btn-dark">Select Starter</a>
+                    </article>
+
+                    <article class="pricing-card featured">
+                        <div>
+                            <span class="plan-tag">MOST POPULAR</span>
+                            <h3>Pulse Pro</h3>
+                            <div class="plan-price">$9 <span>/ month</span></div>
+                            <p style="color: var(--text-muted);">Full automation and real-time income insights.</p>
+                            <ul class="plan-list">
+                                <li>Unlimited virtual cards</li>
+                                <li>Automated bank &amp; PayPal sync</li>
+                                <li>Custom category alerts</li>
+                                <li>CSV &amp; PDF tax exports</li>
+                            </ul>
+                        </div>
+                        <a href="#signup" class="btn btn-lime">Start 14-Day Free Trial</a>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div>
+                            <h3>Household</h3>
+                            <div class="plan-price">$19 <span>/ month</span></div>
+                            <p style="color: var(--text-muted);">Shared vaults and budgets for up to 5 members.</p>
+                            <ul class="plan-list">
+                                <li>Everything in Pulse Pro</li>
+                                <li>5 separate member logins</li>
+                                <li>Shared savings goals</li>
+                                <li>24/7 priority support</li>
+                            </ul>
+                        </div>
+                        <a href="#signup" class="btn btn-lavender">Select Household</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Semantic Contact / Registration Form -->
+        <section id="signup" class="section-block">
+            <div class="container">
+                <div class="form-wrapper">
+                    <div class="section-heading" style="margin-bottom: 1.75rem;">
+                        <h2>Create Your Account</h2>
+                        <p>Fill out your details below to launch your PocketPulse dashboard.</p>
+                    </div>
+
+                    <form action="index.html" method="get">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" name="full-name" placeholder="e.g., Saksham Chauhan" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email-address">Email Address</label>
+                            <input type="email" id="email-address" name="email-address" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="plan-select">Selected Plan</label>
+                            <select id="plan-select" name="plan-select" required>
+                                <option value="" disabled selected>Choose a membership tier</option>
+                                <option value="starter">Starter — $0/month</option>
+                                <option value="pro">Pulse Pro — $9/month</option>
+                                <option value="household">Household — $19/month</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="primary-goal">Primary Financial Goal</label>
+                            <select id="primary-goal" name="primary-goal" required>
+                                <option value="" disabled selected>Select your primary goal</option>
+                                <option value="budgeting">Track Daily Spending</option>
+                                <option value="savings">Build Emergency Savings</option>
+                                <option value="investing">Grow Investment Portfolio</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-lime" style="width: 100%; padding: 0.95rem;">Complete Registration</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-flex">
+                <div>
+                    <a href="index.html" class="brand-logo">
+                        <span class="logo-dot"></span>
+                        PocketPulse
+                    </a>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Modern personal finance &amp; expense analytics.</p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="pricing.html#signup">Contact</a></li>
+                </ul>
+            </div>
+            <p class="copyright">&copy; 2026 PocketPulse Financial Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
