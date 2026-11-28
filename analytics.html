@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plans &amp; Sign Up — PocketPulse</title>
-    <link rel="stylesheet" href="style.css">
+    <title>PocketPulse — Analytics &amp; Budgets (₹)</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -13,124 +13,125 @@
     <header class="site-header">
         <div class="container nav-wrapper">
             <a href="index.html" class="brand-logo">
-                <span class="logo-dot"></span>
+                <div class="logo-emblem">₹</div>
                 PocketPulse
             </a>
             <nav class="primary-nav" aria-label="Primary Navigation">
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="analytics.html">Analytics</a></li>
-                    <li><a href="pricing.html" class="active">Plans &amp; Sign Up</a></li>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="analytics.html" class="active">Analytics &amp; Budgets</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="tools.html">Goals &amp; Tools</a></li>
                 </ul>
             </nav>
-            <a href="#signup" class="btn btn-lime">Get Started</a>
+            <a href="analytics.html" class="btn btn-lime">+ Log Entry</a>
         </div>
     </header>
 
-    <main id="main-content">
-        <!-- Pricing Tiers -->
-        <section class="section-block animate-in">
-            <div class="container">
-                <div class="section-heading" style="text-align: center;">
-                    <span class="pill-tag">Transparent Tiers</span>
-                    <h2>Choose Your PocketPulse Plan</h2>
-                    <p>Start free and upgrade whenever you need automated multi-bank sync.</p>
-                </div>
-
-                <div class="grid-3">
-                    <article class="pricing-card">
-                        <div>
-                            <h3>Starter</h3>
-                            <div class="plan-price">$0 <span>/ month</span></div>
-                            <p style="color: var(--text-muted);">For individuals tracking daily cash flow.</p>
-                            <ul class="plan-list">
-                                <li>Up to 2 virtual cards</li>
-                                <li>Manual expense logging</li>
-                                <li>Basic monthly analytics</li>
-                            </ul>
-                        </div>
-                        <a href="#signup" class="btn btn-dark">Select Starter</a>
-                    </article>
-
-                    <article class="pricing-card featured">
-                        <div>
-                            <span class="plan-tag">MOST POPULAR</span>
-                            <h3>Pulse Pro</h3>
-                            <div class="plan-price">$9 <span>/ month</span></div>
-                            <p style="color: var(--text-muted);">Full automation and real-time income insights.</p>
-                            <ul class="plan-list">
-                                <li>Unlimited virtual cards</li>
-                                <li>Automated bank &amp; PayPal sync</li>
-                                <li>Custom category alerts</li>
-                                <li>CSV &amp; PDF tax exports</li>
-                            </ul>
-                        </div>
-                        <a href="#signup" class="btn btn-lime">Start 14-Day Free Trial</a>
-                    </article>
-
-                    <article class="pricing-card">
-                        <div>
-                            <h3>Household</h3>
-                            <div class="plan-price">$19 <span>/ month</span></div>
-                            <p style="color: var(--text-muted);">Shared vaults and budgets for up to 5 members.</p>
-                            <ul class="plan-list">
-                                <li>Everything in Pulse Pro</li>
-                                <li>5 separate member logins</li>
-                                <li>Shared savings goals</li>
-                                <li>24/7 priority support</li>
-                            </ul>
-                        </div>
-                        <a href="#signup" class="btn btn-lavender">Select Household</a>
-                    </article>
-                </div>
+    <main id="main-content" class="animate-in">
+        <div class="container section-block">
+            <div class="section-heading">
+                <span class="pill-tag">Instant Expense &amp; Income Logger</span>
+                <h2>Add Income or Expense</h2>
+                <p>Entries logged here instantly update your balance, history table, and budget charts.</p>
             </div>
-        </section>
 
-        <!-- Semantic Contact / Registration Form -->
-        <section id="signup" class="section-block">
-            <div class="container">
+            <div class="logger-grid">
                 <div class="form-wrapper">
-                    <div class="section-heading" style="margin-bottom: 1.75rem;">
-                        <h2>Create Your Account</h2>
-                        <p>Fill out your details below to launch your PocketPulse dashboard.</p>
-                    </div>
-
-                    <form action="index.html" method="get">
-                        <div class="form-group">
-                            <label for="full-name">Full Name</label>
-                            <input type="text" id="full-name" name="full-name" placeholder="e.g., Saksham Chauhan" required>
+                    <form id="tx-form">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="tx-title">Description</label>
+                                <input type="text" id="tx-title" placeholder="e.g., School Fees, Groceries, Salary" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-amount">Amount (₹)</label>
+                                <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="0.00" required>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="email-address">Email Address</label>
-                            <input type="email" id="email-address" name="email-address" placeholder="you@example.com" required>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="tx-type">Entry Type</label>
+                                <select id="tx-type" required>
+                                    <option value="expense">Expense (-)</option>
+                                    <option value="income">Income (+)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tx-category">Category</label>
+                                <select id="tx-category" required>
+                                    <option value="Food & Groceries">Food &amp; Groceries</option>
+                                    <option value="Housing & Utilities">Housing &amp; Utilities</option>
+                                    <option value="Family & Kids">Family &amp; Kids (School &amp; Supplies)</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Salary & Freelance">Salary &amp; Freelance</option>
+                                    <option value="Savings & Investments">Savings &amp; Investments</option>
+                                </select>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="plan-select">Selected Plan</label>
-                            <select id="plan-select" name="plan-select" required>
-                                <option value="" disabled selected>Choose a membership tier</option>
-                                <option value="starter">Starter — $0/month</option>
-                                <option value="pro">Pulse Pro — $9/month</option>
-                                <option value="household">Household — $19/month</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="primary-goal">Primary Financial Goal</label>
-                            <select id="primary-goal" name="primary-goal" required>
-                                <option value="" disabled selected>Select your primary goal</option>
-                                <option value="budgeting">Track Daily Spending</option>
-                                <option value="savings">Build Emergency Savings</option>
-                                <option value="investing">Grow Investment Portfolio</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn btn-lime" style="width: 100%; padding: 0.95rem;">Complete Registration</button>
+                        <button type="submit" class="btn btn-lime" style="width: 100%; padding: 0.9rem;">+ Add Entry to Tracker</button>
                     </form>
                 </div>
             </div>
-        </section>
+
+            <div class="section-heading" style="margin-top: 2rem;">
+                <span class="pill-tag">Live Cash Flow Overview</span>
+                <h2>Income, Expenses &amp; Net Balance</h2>
+                <p>Aggregated financial totals across all your recorded entries.</p>
+            </div>
+
+            <div class="stats-grid-3">
+                <article class="stat-card">
+                    <div class="stat-icon lime">₹</div>
+                    <h3 id="analytics-net">₹0.00</h3>
+                    <span>Net Balance</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon lime">↙</div>
+                    <h3 id="analytics-income">₹0.00</h3>
+                    <span>Total Recorded Income</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon lavender">↗</div>
+                    <h3 id="analytics-expense">₹0.00</h3>
+                    <span>Total Recorded Expenses</span>
+                </article>
+            </div>
+
+            <div class="alert-banner">
+                <div>
+                    <strong id="savings-rate-headline">Current Savings Rate: 0%</strong>
+                    <span id="savings-rate-subtext">Log income and expenses above to compute your live savings ratio.</span>
+                </div>
+                <a href="history.html" class="btn btn-dark">View Ledger →</a>
+            </div>
+
+            <!-- Ideal Spend vs Actual Spend Comparison Chart -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div>
+                        <h2>Ideal Spend vs. Actual Spend</h2>
+                        <p>Comparing your target category budgets against actual monthly expenses in Rupees (₹).</p>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item"><span class="legend-dot ideal"></span>Ideal Limit</div>
+                        <div class="legend-item"><span class="legend-dot actual"></span>Actual Spends</div>
+                        <div class="legend-item"><span class="legend-dot over"></span>Over Budget</div>
+                    </div>
+                </div>
+                <div id="chart-area"></div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Category Spending Limits</h2>
+                <p>Detailed breakdown of ideal budget limits versus your actual spending and descriptions.</p>
+            </div>
+
+            <div id="category-breakdown-grid" class="category-grid"></div>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -138,20 +139,20 @@
             <div class="footer-flex">
                 <div>
                     <a href="index.html" class="brand-logo">
-                        <span class="logo-dot"></span>
+                        <div class="logo-emblem">₹</div>
                         PocketPulse
                     </a>
-                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Modern personal finance &amp; expense analytics.</p>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Free, privacy-first personal budget &amp; expense tracker in INR (₹).</p>
                 </div>
-                <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="analytics.html">Analytics</a></li>
-                    <li><a href="pricing.html">Pricing</a></li>
-                    <li><a href="pricing.html#signup">Contact</a></li>
-                </ul>
+                <div class="footer-socials">
+                    <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
+                </div>
             </div>
-            <p class="copyright">&copy; 2026 PocketPulse Financial Technologies. All rights reserved.</p>
+            <p class="copyright">&copy; 2026 PocketPulse — Free Personal Finance Tracker.</p>
         </div>
     </footer>
+
+    <script src="app.js"></script>
 </body>
 </html>
