@@ -1,1 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketPulse – Personal Finance & Budgeting Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Pocket<span>Pulse</span></a>
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="#contact" class="btn btn-secondary">Login</a>
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1>Take Control of Your Financial Future</h1>
+                    <p>Track expenses, set smart savings goals, and manage your money effortlessly in one secure, real-time dashboard.</p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">Start Free Trial</a>
+                        <a href="#features" class="btn btn-outline">Explore Features</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Features Section -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2 class="section-title">Built for Modern Money Management</h2>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="icon-box">📊</div>
+                        <h3>Smart Budgeting</h3>
+                        <p>Categorize expenses automatically and monitor your daily spending limits effortlessly.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="icon-box">🔒</div>
+                        <h3>Bank-Level Security</h3>
+                        <p>End-to-end 256-bit encryption ensuring your financial credentials remain private and secure.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="icon-box">🎯</div>
+                        <h3>Visual Savings Goals</h3>
+                        <p>Set milestones, track your progress with live visual bars, and achieve your targets faster.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spending Categories & Stats Grid -->
+        <section id="categories" class="categories-section">
+            <div class="container">
+                <h2 class="section-title">Track What Matters Most</h2>
+                <div class="category-grid">
+                    <div class="category-item">🛒 Groceries</div>
+                    <div class="category-item">💡 Utilities</div>
+                    <div class="category-item">🎬 Entertainment</div>
+                    <div class="category-item">📈 Investments</div>
+                    <div class="category-item">✈️ Travel</div>
+                    <div class="category-item">🏥 Healthcare</div>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="stats-banner">
+                    <div class="stat-box">
+                        <h3>$2.4M+</h3>
+                        <p>Expenses Tracked</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>99.9%</h3>
+                        <p>Uptime Security</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>45K+</h3>
+                        <p>Active Users</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing-section">
+            <div class="container">
+                <h2 class="section-title">Simple, Transparent Pricing</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Basic</h3>
+                        <div class="price">$0<span>/month</span></div>
+                        <p>Essential tracking for individuals starting out.</p>
+                        <ul class="pricing-features">
+                            <li>✓ Manual Expense Logging</li>
+                            <li>✓ 1 Active Budget Goal</li>
+                            <li>✓ Basic Summary Charts</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-secondary">Choose Basic</a>
+                    </div>
+                    <div class="pricing-card popular">
+                        <span class="badge">Most Popular</span>
+                        <h3>Pro</h3>
+                        <div class="price">$9<span>/month</span></div>
+                        <p>Advanced automation for smart budgeters.</p>
+                        <ul class="pricing-features">
+                            <li>✓ Unlimited Categories</li>
+                            <li>✓ Multi-Account Sync</li>
+                            <li>✓ Real-Time Analytics</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary">Choose Pro</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Family</h3>
+                        <div class="price">$19<span>/month</span></div>
+                        <p>Shared financial planning for households.</p>
+                        <ul class="pricing-features">
+                            <li>✓ Up to 5 Family Members</li>
+                            <li>✓ Shared Savings Goals</li>
+                            <li>✓ Priority Support</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-secondary">Choose Family</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Sign-Up Form Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Get Started with PocketPulse</h2>
+                <form class="contact-form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal">Primary Financial Goal</label>
+                        <select id="goal" name="goal" required>
+                            <option value="" disabled selected>Select your goal</option>
+                            <option value="saving">Build Emergency Fund</option>
+                            <option value="debt">Pay Off Debt</option>
+                            <option value="invest">Start Investing</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Create Free Account</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo">Pocket<span>Pulse</span></a>
+                <p>Empowering your financial independence through clean design and intelligent analytics.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PocketPulse. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
