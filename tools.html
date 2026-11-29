@@ -3,116 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PocketPulse — Goals &amp; Tools (₹)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Goals & Budget Tools — PocketPulse</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
     <header class="site-header">
         <div class="container nav-wrapper">
             <a href="index.html" class="brand-logo">
                 <div class="logo-emblem">₹</div>
-                PocketPulse
+                <span>PocketPulse</span>
             </a>
-            <nav class="primary-nav" aria-label="Primary Navigation">
+            <nav class="primary-nav" aria-label="Main Navigation">
                 <ul>
                     <li><a href="index.html">Dashboard</a></li>
-                    <li><a href="analytics.html">Analytics &amp; Budgets</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
                     <li><a href="history.html">History</a></li>
-                    <li><a href="tools.html" class="active">Goals &amp; Tools</a></li>
+                    <li><a href="tools.html" class="active">Budget Tools</a></li>
                 </ul>
             </nav>
-            <a href="analytics.html" class="btn btn-lime">+ Log Entry</a>
         </div>
     </header>
 
-    <main id="main-content" class="animate-in">
-        <div class="container section-block">
-            <div class="section-heading">
-                <span class="pill-tag">Free Planning Tools</span>
-                <h2>50/30/20 Budget Rule Calculator</h2>
-                <p>Enter your monthly take-home income in Rupees (₹) to instantly calculate optimal allocations.</p>
+    <main id="main-content">
+        <div class="container section-block animate-in">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="section-heading" style="margin-bottom: 0;">
+                    <span class="pill-tag">Calculators & Milestones</span>
+                    <h2>Financial Strategy & Savings Tools</h2>
+                    <p>Simulate the 50/30/20 budgeting framework and track your custom savings goals.</p>
+                </div>
+                <a href="index.html" class="btn btn-dark">← Back to Dashboard</a>
             </div>
 
-            <div class="grid-2">
-                <div class="form-wrapper" style="margin: 0; max-width: 100%;">
+            <div class="grid-2" style="gap: 2.5rem; margin-bottom: 3.5rem;">
+                <!-- Restored Classic 50/30/20 Calculator -->
+                <section class="form-wrapper">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">50/30/20 Budget Calculator</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Enter your monthly income to split across needs, wants, and savings.</p>
+                    
                     <form id="budget-calc-form">
                         <div class="form-group">
-                            <label for="monthly-income-input">Monthly Take-Home Income (₹)</label>
-                            <input type="number" id="monthly-income-input" min="1" step="any" placeholder="e.g., 50000" value="50000" required>
+                            <label for="monthly-income-input">Monthly Income (₹)</label>
+                            <input type="number" id="monthly-income-input" placeholder="e.g. 50000" required>
                         </div>
-                        <button type="submit" class="btn btn-lime" style="width: 100%;">Calculate Recommended Split</button>
+                        <button type="submit" class="btn btn-lime" style="width: 100%;">Calculate 50/30/20 Split</button>
                     </form>
 
-                    <div class="split-results" id="split-results">
+                    <div class="split-results">
                         <div class="split-item">
-                            <span>50% Needs (Rent, Utilities, Groceries)</span>
-                            <strong id="split-needs" class="text-lime">₹25,000.00</strong>
+                            <span style="font-weight: 600;">Needs (50%):</span>
+                            <strong id="split-needs" class="text-white">₹0.00</strong>
                         </div>
                         <div class="split-item">
-                            <span>30% Wants (Dining, Family, Entertainment)</span>
-                            <strong id="split-wants" class="text-lavender">₹15,000.00</strong>
+                            <span style="font-weight: 600;">Wants (30%):</span>
+                            <strong id="split-wants" class="text-lavender">₹0.00</strong>
                         </div>
                         <div class="split-item">
-                            <span>20% Savings &amp; Investments</span>
-                            <strong id="split-savings" class="text-lime">₹10,000.00</strong>
+                            <span style="font-weight: 600;">Savings (20%):</span>
+                            <strong id="split-savings" class="text-lime">₹0.00</strong>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- Savings Goal Tracker -->
-                <div class="form-wrapper" style="margin: 0; max-width: 100%;">
-                    <div class="section-heading" style="margin-bottom: 1.25rem;">
-                        <h2>Create a Savings Goal</h2>
-                        <p>Set a target milestone and track your progress in Rupees (₹).</p>
-                    </div>
-
+                <!-- Savings Goal Creator -->
+                <section class="form-wrapper">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Add Savings Milestone</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Create a target goal to track your progress over time.</p>
+                    
                     <form id="goal-form">
                         <div class="form-group">
-                            <label for="goal-name">Goal Name</label>
+                            <label for="goal-name">Milestone Title</label>
                             <input type="text" id="goal-name" placeholder="e.g., Emergency Fund, New Laptop" required>
                         </div>
                         <div class="form-row-2">
                             <div class="form-group">
-                                <label for="goal-saved">Saved So Far (₹)</label>
-                                <input type="number" id="goal-saved" min="0" step="0.01" placeholder="10000" required>
+                                <label for="goal-saved">Current Saved (₹)</label>
+                                <input type="number" id="goal-saved" placeholder="5000" required>
                             </div>
                             <div class="form-group">
-                                <label for="goal-target">Target Amount (₹)</label>
-                                <input type="number" id="goal-target" min="1" step="0.01" placeholder="50000" required>
+                                <label for="goal-target">Target Goal (₹)</label>
+                                <input type="number" id="goal-target" placeholder="50000" required>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-lavender" style="width: 100%;">Save Milestone Goal</button>
+                        <button type="submit" class="btn btn-lavender" style="width: 100%;">Create Milestone</button>
                     </form>
-                </div>
+                </section>
             </div>
 
-            <div class="section-heading" style="margin-top: 3.5rem;">
-                <h2>Active Savings Milestones</h2>
-                <p>Your personal goals saved locally in your browser.</p>
+            <div style="margin-top: 2rem;">
+                <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem;">Your Savings Milestones</h3>
+                <div id="goals-grid" class="grid-3"></div>
             </div>
-            <div id="goals-grid" class="grid-3"></div>
         </div>
     </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <div class="footer-flex">
-                <div>
-                    <a href="index.html" class="brand-logo">
-                        <div class="logo-emblem">₹</div>
-                        PocketPulse
-                    </a>
-                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Free, privacy-first personal budget &amp; expense tracker in INR (₹).</p>
-                </div>
-                <div class="footer-socials">
-                    <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
-                </div>
+        <div class="container footer-flex">
+            <div class="copyright">
+                <p>&copy; 2026 PocketPulse. Precision Finance.</p>
             </div>
-            <p class="copyright">&copy; 2026 PocketPulse — Free Personal Finance Tracker.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/sakshamC2007" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+            </div>
         </div>
     </footer>
 
