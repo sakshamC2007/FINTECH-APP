@@ -3,153 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PocketPulse — Analytics &amp; Budgets (₹)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Analytics & Budgets — PocketPulse</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
     <header class="site-header">
         <div class="container nav-wrapper">
             <a href="index.html" class="brand-logo">
                 <div class="logo-emblem">₹</div>
-                PocketPulse
+                <span>PocketPulse</span>
             </a>
-            <nav class="primary-nav" aria-label="Primary Navigation">
+            <nav class="primary-nav" aria-label="Main Navigation">
                 <ul>
                     <li><a href="index.html">Dashboard</a></li>
-                    <li><a href="analytics.html" class="active">Analytics &amp; Budgets</a></li>
+                    <li><a href="analytics.html" class="active">Analytics</a></li>
                     <li><a href="history.html">History</a></li>
-                    <li><a href="tools.html">Goals &amp; Tools</a></li>
+                    <li><a href="tools.html">Budget Tools</a></li>
                 </ul>
             </nav>
-            <a href="analytics.html" class="btn btn-lime">+ Log Entry</a>
         </div>
     </header>
 
-    <main id="main-content" class="animate-in">
-        <div class="container section-block">
+    <main id="main-content">
+        <div class="container section-block animate-in">
             <div class="section-heading">
-                <span class="pill-tag">Instant Expense &amp; Income Logger</span>
-                <h2>Add Income or Expense</h2>
-                <p>Entries logged here instantly update your balance, history table, and budget charts.</p>
+                <span class="pill-tag">Cash Flow & Category Insights</span>
+                <h2>Analytics & Budget Tracking</h2>
+                <p>Log new transactions and monitor your spending against category targets.</p>
             </div>
 
+            <!-- Transaction Entry Form -->
             <div class="logger-grid">
-                <div class="form-wrapper">
+                <section class="form-wrapper">
+                    <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem;">Record New Entry</h3>
                     <form id="tx-form">
                         <div class="form-row-2">
                             <div class="form-group">
                                 <label for="tx-title">Description</label>
-                                <input type="text" id="tx-title" placeholder="e.g., School Fees, Groceries, Salary" required>
+                                <input type="text" id="tx-title" placeholder="e.g., Groceries, Freelance Pay" required>
                             </div>
                             <div class="form-group">
                                 <label for="tx-amount">Amount (₹)</label>
-                                <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="0.00" required>
+                                <input type="number" id="tx-amount" step="0.01" placeholder="0.00" required>
                             </div>
                         </div>
-
                         <div class="form-row-2">
                             <div class="form-group">
-                                <label for="tx-type">Entry Type</label>
-                                <select id="tx-type" required>
+                                <label for="tx-type">Transaction Type</label>
+                                <select id="tx-type">
                                     <option value="expense">Expense (-)</option>
                                     <option value="income">Income (+)</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="tx-category">Category</label>
-                                <select id="tx-category" required>
-                                    <option value="Food & Groceries">Food &amp; Groceries</option>
-                                    <option value="Housing & Utilities">Housing &amp; Utilities</option>
-                                    <option value="Family & Kids">Family &amp; Kids (School &amp; Supplies)</option>
-                                    <option value="Entertainment">Entertainment</option>
+                                <select id="tx-category">
+                                    <option value="Food & Groceries">Food & Groceries</option>
+                                    <option value="Housing & Utilities">Housing & Utilities</option>
                                     <option value="Transport">Transport</option>
-                                    <option value="Salary & Freelance">Salary &amp; Freelance</option>
-                                    <option value="Savings & Investments">Savings &amp; Investments</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Family & Kids">Family & Kids</option>
+                                    <option value="Savings & Investments">Savings & Investments</option>
+                                    <option value="Salary & Freelance">Salary & Freelance</option>
                                 </select>
                             </div>
                         </div>
-
-                        <button type="submit" class="btn btn-lime" style="width: 100%; padding: 0.9rem;">+ Add Entry to Tracker</button>
+                        <button type="submit" class="btn btn-lime" style="width: 100%;">Save Entry</button>
                     </form>
-                </div>
+                </section>
             </div>
 
-            <div class="section-heading" style="margin-top: 2rem;">
-                <span class="pill-tag">Live Cash Flow Overview</span>
-                <h2>Income, Expenses &amp; Net Balance</h2>
-                <p>Aggregated financial totals across all your recorded entries.</p>
-            </div>
-
+            <!-- Summary Stats -->
             <div class="stats-grid-3">
                 <article class="stat-card">
                     <div class="stat-icon lime">₹</div>
                     <h3 id="analytics-net">₹0.00</h3>
-                    <span>Net Balance</span>
+                    <span>Net Current Balance</span>
                 </article>
                 <article class="stat-card">
-                    <div class="stat-icon lime">↙</div>
+                    <div class="stat-icon lavender">↑</div>
                     <h3 id="analytics-income">₹0.00</h3>
-                    <span>Total Recorded Income</span>
+                    <span>Total Logged Income</span>
                 </article>
                 <article class="stat-card">
-                    <div class="stat-icon lavender">↗</div>
+                    <div class="stat-icon lime" style="background: var(--accent-coral);">↓</div>
                     <h3 id="analytics-expense">₹0.00</h3>
-                    <span>Total Recorded Expenses</span>
+                    <span>Total Logged Expenses</span>
                 </article>
             </div>
 
-            <div class="alert-banner">
+            <!-- Savings Banner -->
+            <div class="alert-banner" style="background: var(--surface-card); border: 1px solid var(--border-dark); color: var(--text-white); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 2.5rem;">
                 <div>
-                    <strong id="savings-rate-headline">Current Savings Rate: 0%</strong>
-                    <span id="savings-rate-subtext">Log income and expenses above to compute your live savings ratio.</span>
+                    <strong id="savings-rate-headline" class="text-lime" style="font-size: 1.15rem;">Current Savings Rate: 0%</strong>
+                    <span id="savings-rate-subtext" style="color: var(--text-muted); font-size: 0.85rem;">Add income entries above to compute your live savings percentage.</span>
                 </div>
-                <a href="history.html" class="btn btn-dark">View Ledger →</a>
             </div>
 
-            <!-- Ideal Spend vs Actual Spend Comparison Chart -->
-            <div class="chart-container">
+            <!-- Ideal vs Actual Chart -->
+            <section class="chart-container">
                 <div class="chart-header">
                     <div>
-                        <h2>Ideal Spend vs. Actual Spend</h2>
-                        <p>Comparing your target category budgets against actual monthly expenses in Rupees (₹).</p>
+                        <h3 style="font-size: 1.2rem; font-weight: 800;">Ideal vs. Actual Spending</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Visual comparison against monthly category limits.</p>
                     </div>
                     <div class="chart-legend">
-                        <div class="legend-item"><span class="legend-dot ideal"></span>Ideal Limit</div>
-                        <div class="legend-item"><span class="legend-dot actual"></span>Actual Spends</div>
-                        <div class="legend-item"><span class="legend-dot over"></span>Over Budget</div>
+                        <div class="legend-item"><span class="legend-dot ideal"></span> Ideal Limit</div>
+                        <div class="legend-item"><span class="legend-dot actual"></span> Within Limit</div>
+                        <div class="legend-item"><span class="legend-dot over"></span> Over Budget</div>
                     </div>
                 </div>
                 <div id="chart-area"></div>
-            </div>
+            </section>
 
+            <!-- Category Breakdown Cards -->
             <div class="section-heading">
-                <h2>Category Spending Limits</h2>
-                <p>Detailed breakdown of ideal budget limits versus your actual spending and descriptions.</p>
+                <h3>Category Budget Limits</h3>
             </div>
-
             <div id="category-breakdown-grid" class="category-grid"></div>
         </div>
     </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <div class="footer-flex">
-                <div>
-                    <a href="index.html" class="brand-logo">
-                        <div class="logo-emblem">₹</div>
-                        PocketPulse
-                    </a>
-                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Free, privacy-first personal budget &amp; expense tracker in INR (₹).</p>
-                </div>
-                <div class="footer-socials">
-                    <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
-                </div>
+        <div class="container footer-flex">
+            <div class="copyright">
+                <p>&copy; 2026 PocketPulse. Precision Finance.</p>
             </div>
-            <p class="copyright">&copy; 2026 PocketPulse — Free Personal Finance Tracker.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/sakshamC2007" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+            </div>
         </div>
     </footer>
 
