@@ -229,6 +229,91 @@ main { flex: 1; }
 .social-pill:hover { border-color: var(--accent-lime); color: var(--accent-lime); }
 .copyright { color: var(--text-muted); font-size: 0.8rem; }
 
+/* Two-Column Grid & Form Wrapper */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.form-wrapper {
+    background: var(--surface-card);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%;
+    overflow: hidden;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.15rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+    font-size: 0.88rem;
+    color: var(--text-white);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-dark);
+    background-color: var(--surface-elevated);
+    color: var(--text-white);
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-lime);
+}
+
+/* Budget Calculator Split Results */
+.split-results {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.split-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-dark);
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+}
+
+.btn-lavender {
+    background-color: var(--accent-lavender);
+    color: var(--text-dark);
+}
+
+.btn-lavender:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .dashboard-grid, .stats-grid-3, .grid-3, .category-grid, .bar-chart-grid, .health-pulse-grid { grid-template-columns: 1fr; }
