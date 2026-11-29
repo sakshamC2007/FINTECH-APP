@@ -101,7 +101,7 @@ main { flex: 1; }
 .mini-stat-box { background: var(--surface-elevated); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 1rem; }
 .mini-stat-box .stat-label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.2rem; }
 .mini-stat-box strong { font-size: 1.2rem; font-weight: 800; }
-.dashboard-actions { display: flex; gap: 0.85rem; }
+.dashboard-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Wallet Widget & Card */
 .wallet-widget { background: var(--surface-card); border: 1px solid var(--border-dark); border-radius: 22px; padding: 1.4rem; box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
@@ -141,7 +141,7 @@ main { flex: 1; }
 }
 .delete-tx-btn:hover { background: #fee2e2; color: #dc2626; }
 
-/* Health Pulse Metrics (Horizontal Grid) */
+/* Health Pulse Metrics */
 .health-pulse-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -166,17 +166,6 @@ main { flex: 1; }
 .section-heading h2 { font-size: 1.75rem; margin-bottom: 0.25rem; letter-spacing: -0.02em; }
 .section-heading p { color: var(--text-muted); font-size: 0.88rem; }
 .pill-tag { display: inline-block; padding: 0.2rem 0.75rem; border-radius: var(--radius-pill); background: rgba(181,242,103,0.12); color: var(--accent-lime); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.45rem; }
-
-.logger-grid { display: grid; grid-template-columns: 1fr; max-width: 680px; margin: 0 auto 2.25rem auto; }
-.form-wrapper { background: var(--surface-card); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 1.85rem; }
-.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.form-group { margin-bottom: 1rem; }
-.form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.85rem; }
-.form-group input, .form-group select {
-    width: 100%; padding: 0.7rem 0.9rem; border-radius: var(--radius-md); border: 1px solid var(--border-dark);
-    background: var(--surface-elevated); color: var(--text-white); font-family: inherit; font-size: 0.9rem;
-}
-.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent-lime); }
 
 .stats-grid-3, .category-grid, .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-bottom: 1.75rem; }
 .stat-card, .cat-card { background: var(--surface-card); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 1.4rem; }
@@ -225,20 +214,20 @@ main { flex: 1; }
 .ledger-table td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-dark); }
 .ledger-table tr:last-child td { border-bottom: none; }
 
-/* Ultra-Compact Footer */
+/* Balanced Footer */
 .site-footer {
     border-top: 1px solid var(--border-dark); background: var(--surface-card);
-    padding: 0.85rem 0 0.75rem 0; margin-top: 2.5rem;
+    padding: 1.25rem 0; margin-top: 3rem;
 }
-.footer-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-.footer-socials { display: flex; gap: 0.6rem; }
+.footer-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-socials { display: flex; gap: 0.75rem; }
 .social-pill {
-    display: inline-flex; align-items: center; gap: 0.35rem; background: var(--surface-elevated);
-    color: var(--text-white); border: 1px solid var(--border-dark); padding: 0.3rem 0.75rem;
-    border-radius: var(--radius-pill); font-weight: 600; font-size: 0.78rem; text-decoration: none; transition: var(--transition);
+    display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface-elevated);
+    color: var(--text-white); border: 1px solid var(--border-dark); padding: 0.4rem 1rem;
+    border-radius: var(--radius-pill); font-weight: 600; font-size: 0.82rem; text-decoration: none; transition: var(--transition);
 }
 .social-pill:hover { border-color: var(--accent-lime); color: var(--accent-lime); }
-.copyright { color: var(--text-muted); font-size: 0.75rem; }
+.copyright { color: var(--text-muted); font-size: 0.8rem; }
 
 /* Responsive */
 @media (max-width: 1024px) {
