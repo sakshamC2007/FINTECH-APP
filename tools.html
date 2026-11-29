@@ -27,40 +27,48 @@
 
     <main id="main-content">
         <div class="container section-block animate-in">
-            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
                 <div class="section-heading" style="margin-bottom: 0;">
                     <span class="pill-tag">Calculators & Milestones</span>
                     <h2>Financial Strategy & Savings Tools</h2>
-                    <p>Simulate the 50/30/20 budgeting framework and track your custom savings goals.</p>
+                    <p>Simulate 50/30/20, 60/20/20, or 70/20/10 budgeting frameworks and track your savings goals.</p>
                 </div>
                 <a href="index.html" class="btn btn-dark">← Back to Dashboard</a>
             </div>
 
             <div class="grid-2" style="gap: 2.5rem; margin-bottom: 3.5rem;">
-                <!-- Classic 50/30/20 Calculator -->
+                <!-- Budget Calculator with 50/30/20, 60/20/20, and 70/20/10 -->
                 <section class="form-wrapper">
-                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">50/30/20 Budget Calculator</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Enter your monthly income to split across needs, wants, and savings.</p>
+                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Smart Budget Split Calculator</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Enter your monthly income and choose an allocation rule.</p>
                     
                     <form id="budget-calc-form">
                         <div class="form-group">
                             <label for="monthly-income-input">Monthly Income (₹)</label>
                             <input type="number" id="monthly-income-input" placeholder="e.g. 50000" required>
                         </div>
-                        <button type="submit" class="btn btn-lime" style="width: 100%;">Calculate 50/30/20 Split</button>
+                        <div class="form-group">
+                            <label for="budget-model-select">Allocation Rule</label>
+                            <select id="budget-model-select">
+                                <option value="50-30-20">50 / 30 / 20 Rule (Balanced)</option>
+                                <option value="60-20-20">60 / 20 / 20 Rule (Aggressive Savings)</option>
+                                <option value="70-20-10">70 / 20 / 10 Rule (High Living Costs)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-lime" style="width: 100%;">Calculate Split</button>
                     </form>
 
                     <div class="split-results">
                         <div class="split-item">
-                            <span style="font-weight: 600;">Needs (50%):</span>
+                            <span id="label-bucket-1" style="font-weight: 600;">Needs (50%):</span>
                             <strong id="split-needs" class="text-white">₹0.00</strong>
                         </div>
                         <div class="split-item">
-                            <span style="font-weight: 600;">Wants (30%):</span>
+                            <span id="label-bucket-2" style="font-weight: 600;">Wants (30%):</span>
                             <strong id="split-wants" class="text-lavender">₹0.00</strong>
                         </div>
                         <div class="split-item">
-                            <span style="font-weight: 600;">Savings (20%):</span>
+                            <span id="label-bucket-3" style="font-weight: 600;">Savings (20%):</span>
                             <strong id="split-savings" class="text-lime">₹0.00</strong>
                         </div>
                     </div>
