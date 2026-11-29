@@ -1,10 +1,7 @@
-// Data & State Management (Starts completely empty for new users)
+// PocketPulse Data & State Management (Starts completely clean from zero)
 function getTransactions() {
     const stored = localStorage.getItem("pocketpulse_tx");
-    if (!stored) {
-        return []; // Starts empty! No predefined sample data.
-    }
-    return JSON.parse(stored);
+    return stored ? JSON.parse(stored) : [];
 }
 
 function saveTransactions(list) {
@@ -14,10 +11,7 @@ function saveTransactions(list) {
 
 function getGoals() {
     const stored = localStorage.getItem("pocketpulse_goals");
-    if (!stored) {
-        return []; // Starts empty!
-    }
-    return JSON.parse(stored);
+    return stored ? JSON.parse(stored) : [];
 }
 
 function saveGoals(list) {
@@ -52,12 +46,12 @@ function checkOnboarding() {
     }
 }
 
-// 1. Render Dashboard (index.html)
+// 1. Render Dashboard
 function renderDashboard() {
     const netBalanceEl = document.getElementById("net-balance");
     if (!netBalanceEl) return;
 
-    // Apply custom bank configuration to the PocketPulse Black card
+    // Apply custom bank configuration
     const configStored = localStorage.getItem("pocketpulse_card_config");
     if (configStored) {
         const cardConfig = JSON.parse(configStored);
@@ -97,11 +91,11 @@ function renderDashboard() {
     document.getElementById("total-income").textContent = "+" + formatINR(income);
     document.getElementById("total-expense").textContent = "-" + formatINR(expense);
 
-    // Latest Transactions inside White Sheet
+    // Latest Transactions Sheet
     const txListEl = document.getElementById("transaction-list");
     if (txListEl) {
         if (transactions.length === 0) {
-            txListEl.innerHTML = `<p style="color:#64748b; font-size:0.9rem; padding:0.5rem 0;">No entries yet. Click "+ Log Entry" to add your first transaction.</p>`;
+            txListEl.innerHTML = `<p style="color:#64748b; font-size:0.88rem; padding:0.5rem 0;">No entries yet. Go to Analytics & Budgets to log your first transaction.</p>`;
         } else {
             txListEl.innerHTML = transactions.slice(0, 5).map(tx => `
                 <div class="tx-row">
@@ -118,7 +112,7 @@ function renderDashboard() {
                         <span class="tx-amount ${tx.type === 'income' ? 'positive' : 'negative'}">
                             ${tx.type === 'income' ? '+' : '-'} ${formatINR(tx.amount)}
                         </span>
-                        <button type="button" class="delete-tx-btn" onclick="deleteTransaction(${tx.id})" aria-label="Delete entry">✕</button>
+                        <button type="button" class="delete-tx-btn" onclick="deleteTransaction(${tx.id})" aria-label="Delete">✕</button>
                     </div>
                 </div>
             `).join("");
@@ -145,7 +139,7 @@ function renderDashboard() {
     if (pulseGoals) pulseGoals.textContent = getGoals().length + " Milestones";
 }
 
-// 2. Render Analytics & Budgets (analytics.html)
+// 2. Render Analytics & Budgets
 function renderAnalytics() {
     const analyticsNetEl = document.getElementById("analytics-net");
     if (!analyticsNetEl) return;
@@ -230,7 +224,7 @@ function renderAnalytics() {
                     <div class="progress-track">
                         <div class="${barClass}" style="width: ${pct}%;"></div>
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; margin-bottom:0.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; margin-bottom:0.5rem;">
                         <small style="color:var(--text-muted);">Ideal limit: ${formatINR(idealLimit)}</small>
                         ${statusText}
                     </div>
@@ -251,8 +245,8 @@ function renderSpendChart(categoryTotals, IDEAL_LIMITS) {
     if (totalActual === 0) {
         chartArea.innerHTML = `
             <div class="chart-empty-state">
-                <p style="font-size:1.1rem; font-weight:700; margin-bottom:0.35rem;">No expenses logged yet</p>
-                <p style="font-size:0.9rem;">Log an expense using the form above to view your Ideal vs. Actual Spends comparison graph.</p>
+                <p style="font-size:1.05rem; font-weight:700; margin-bottom:0.3rem;">No expenses logged yet</p>
+                <p style="font-size:0.85rem;">Log an expense using the form above to view your comparison graph.</p>
             </div>
         `;
         return;
@@ -288,7 +282,7 @@ function renderSpendChart(categoryTotals, IDEAL_LIMITS) {
     `;
 }
 
-// 3. Render History Table (history.html)
+// 3. Render History Table
 function renderHistoryTable() {
     const tbody = document.getElementById("history-table-body");
     if (!tbody) return;
@@ -299,7 +293,7 @@ function renderHistoryTable() {
     }
 
     if (transactions.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#6b7280; padding:2rem;">No transactions found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#6b7280; padding:1.75rem;">No transactions found.</td></tr>`;
         return;
     }
 
@@ -308,7 +302,7 @@ function renderHistoryTable() {
             <td style="color:var(--text-muted);">${tx.date}</td>
             <td><strong>${tx.title}</strong></td>
             <td>${tx.category}</td>
-            <td><span style="padding:0.2rem 0.6rem; border-radius:6px; font-size:0.78rem; font-weight:700; background:${tx.type === 'income' ? '#dcfce7; color:#16a34a;' : '#fee2e2; color:#dc2626;'}">${tx.type.toUpperCase()}</span></td>
+            <td><span style="padding:0.18rem 0.55rem; border-radius:6px; font-size:0.75rem; font-weight:700; background:${tx.type === 'income' ? '#dcfce7; color:#16a34a;' : '#fee2e2; color:#dc2626;'}">${tx.type.toUpperCase()}</span></td>
             <td><strong>${tx.type === 'income' ? '+' : '-'}${formatINR(tx.amount)}</strong></td>
             <td style="text-align: right;">
                 <button type="button" class="delete-tx-btn" style="margin-left: auto;" onclick="deleteTransaction(${tx.id})">✕</button>
@@ -317,26 +311,26 @@ function renderHistoryTable() {
     `).join("");
 }
 
-// 4. Render Goals (tools.html)
+// 4. Render Goals
 function renderGoals() {
     const goalsGrid = document.getElementById("goals-grid");
     if (!goalsGrid) return;
 
     const goals = getGoals();
     if (goals.length === 0) {
-        goalsGrid.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1;">No savings goals created yet. Add one above!</p>`;
+        goalsGrid.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1;">No savings goals created yet.</p>`;
         return;
     }
 
     goalsGrid.innerHTML = goals.map(g => {
         const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
         return `
-            <article class="dark-card" style="background:var(--surface-card); border:1px solid var(--border-dark); border-radius:var(--radius-md); padding:1.5rem;">
+            <article class="dark-card" style="background:var(--surface-card); border:1px solid var(--border-dark); border-radius:var(--radius-lg); padding:1.5rem;">
                 <div class="cat-top">
                     <span>${g.name}</span>
                     <span class="text-lime">${pct}%</span>
                 </div>
-                <div class="progress-track" style="margin: 0.85rem 0;">
+                <div class="progress-track" style="margin: 0.75rem 0;">
                     <div class="progress-fill" style="width: ${pct}%;"></div>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -348,7 +342,6 @@ function renderGoals() {
     }).join("");
 }
 
-// Global Actions
 window.deleteTransaction = function(id) {
     const updated = getTransactions().filter(tx => tx.id !== id);
     saveTransactions(updated);
@@ -366,11 +359,11 @@ function renderCurrentPage() {
     renderGoals();
 }
 
-// Attach Event Listeners on DOMContentLoaded
+// Attach Event Listeners
 document.addEventListener("DOMContentLoaded", () => {
     checkOnboarding();
 
-    // Onboarding Card Type Dynamic Label
+    // Card Type Dynamic Label in Modal
     const cardTypeSelect = document.getElementById("setup-card-type");
     if (cardTypeSelect) {
         cardTypeSelect.addEventListener("change", (e) => {
@@ -402,13 +395,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Starting Balance Input (Dashboard)
+    // Starting Balance Input
     const startInput = document.getElementById("starting-balance-input");
     if (startInput) {
         startInput.addEventListener("change", (e) => updateStartingBalance(e.target.value));
     }
 
-    // Transaction Form (Analytics)
+    // Transaction Form (Transforms button to "Go to Dashboard" once submitted)
     const txForm = document.getElementById("tx-form");
     if (txForm) {
         txForm.addEventListener("submit", (e) => {
@@ -427,10 +420,22 @@ document.addEventListener("DOMContentLoaded", () => {
             current.unshift(newTx);
             saveTransactions(current);
             txForm.reset();
+
+            // Transform the submit button to "Go to Dashboard"
+            const submitBtn = txForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.textContent = "Go to Dashboard →";
+                submitBtn.classList.remove("btn-lime");
+                submitBtn.classList.add("btn-dark");
+                submitBtn.onclick = (ev) => {
+                    ev.preventDefault();
+                    window.location.href = "index.html";
+                };
+            }
         });
     }
 
-    // History Filter Tabs (History)
+    // History Filter Tabs
     const filterTabs = document.querySelectorAll(".filter-tab");
     if (filterTabs.length > 0) {
         filterTabs.forEach(tab => {
@@ -443,7 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Export CSV (History)
+    // Export CSV
     const exportBtn = document.getElementById("export-csv-btn");
     if (exportBtn) {
         exportBtn.addEventListener("click", () => {
@@ -461,21 +466,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 50/30/20 Calculator (Tools)
+    // Budget Calculator
     const calcForm = document.getElementById("budget-calc-form");
     if (calcForm) {
         calcForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const inc = parseFloat(document.getElementById("monthly-income-input").value);
             if (isNaN(inc) || inc <= 0) return;
-
             document.getElementById("split-needs").textContent = formatINR(inc * 0.50);
             document.getElementById("split-wants").textContent = formatINR(inc * 0.30);
             document.getElementById("split-savings").textContent = formatINR(inc * 0.20);
         });
     }
 
-    // Savings Goal Form (Tools)
+    // Savings Goal Form
     const goalForm = document.getElementById("goal-form");
     if (goalForm) {
         goalForm.addEventListener("submit", (e) => {
@@ -483,9 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const name = document.getElementById("goal-name").value.trim();
             const saved = parseFloat(document.getElementById("goal-saved").value);
             const target = parseFloat(document.getElementById("goal-target").value);
-
             if (!name || isNaN(saved) || isNaN(target) || target <= 0) return;
-
             const current = getGoals();
             current.push({ id: Date.now(), name, saved, target });
             saveGoals(current);
