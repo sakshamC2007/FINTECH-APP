@@ -59,6 +59,11 @@ window.openOnboardingModal = function() {
             document.getElementById("setup-card-type").value = cfg.cardType || "debit";
             document.getElementById("setup-card-digits").value = cfg.digits || "";
             document.getElementById("setup-amount").value = cfg.amount || getStartingBalance();
+            
+            const amountLabel = document.getElementById("amount-label");
+            if (amountLabel) {
+                amountLabel.textContent = cfg.cardType === "credit" ? "Credit Card Limit (₹)" : "Account Balance (₹)";
+            }
         }
         modal.style.display = "flex";
     }
@@ -393,6 +398,17 @@ function renderCurrentPage() {
 document.addEventListener("DOMContentLoaded", () => {
     checkOnboarding();
 
+    // Dynamic Amount Label in Onboarding Modal
+    const cardTypeSelect = document.getElementById("setup-card-type");
+    if (cardTypeSelect) {
+        cardTypeSelect.addEventListener("change", (e) => {
+            const label = document.getElementById("amount-label");
+            if (label) {
+                label.textContent = e.target.value === "credit" ? "Credit Card Limit (₹)" : "Account Balance (₹)";
+            }
+        });
+    }
+
     // Onboarding Form Submit
     const onboardingForm = document.getElementById("onboarding-form");
     if (onboardingForm) {
@@ -471,17 +487,37 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Classic 50/30/20 Budget Calculator
+    // Multi-Rule Budget Calculator (50/30/20, 60/20/20, 70/20/10)
     const calcForm = document.getElementById("budget-calc-form");
     if (calcForm) {
         calcForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const inc = parseFloat(document.getElementById("monthly-income-input").value);
+            const modelSelect = document.getElementById("budget-model-select");
+            const model = modelSelect ? modelSelect.value : "50-30-20";
             if (isNaN(inc) || inc <= 0) return;
 
-            document.getElementById("split-needs").textContent = formatINR(inc * 0.50);
-            document.getElementById("split-wants").textContent = formatINR(inc * 0.30);
-            document.getElementById("split-savings").textContent = formatINR(inc * 0.20);
+            let r1 = 0.50, r2 = 0.30, r3 = 0.20;
+            let l1 = "Needs (50%)", l2 = "Wants (30%)", l3 = "Savings (20%)";
+
+            if (model === "60-20-20") {
+                r1 = 0.60; r2 = 0.20; r3 = 0.20;
+                l1 = "Fixed Needs (60%)"; l2 = "Wants (20%)"; l3 = "Savings (20%)";
+            } else if (model === "70-20-10") {
+                r1 = 0.70; r2 = 0.20; r3 = 0.10;
+                l1 = "Living Expenses (70%)"; l2 = "Savings & Debt (20%)"; l3 = "Investments (10%)";
+            }
+
+            const b1 = document.getElementById("label-bucket-1");
+            const b2 = document.getElementById("label-bucket-2");
+            const b3 = document.getElementById("label-bucket-3");
+            if (b1) b1.textContent = l1 + ":";
+            if (b2) b2.textContent = l2 + ":";
+            if (b3) b3.textContent = l3 + ":";
+
+            document.getElementById("split-needs").textContent = formatINR(inc * r1);
+            document.getElementById("split-wants").textContent = formatINR(inc * r2);
+            document.getElementById("split-savings").textContent = formatINR(inc * r3);
         });
     }
 
