@@ -1,4 +1,52 @@
 // Data & State Management (Shared across index.html, analytics.html, history.html, tools.html)
+// Check if user card setup exists
+function checkOnboarding() {
+    const cardData = localStorage.getItem("pocketpulse_card_config");
+    const modal = document.getElementById("onboarding-modal");
+    if (!cardData && modal) {
+        modal.style.display = "flex";
+    }
+}
+
+// Toggle label text based on Credit vs Debit selection inside modal
+document.addEventListener("DOMContentLoaded", () => {
+    checkOnboarding();
+
+    const cardTypeSelect = document.getElementById("setup-card-type");
+    if (cardTypeSelect) {
+        cardTypeSelect.addEventListener("change", (e) => {
+            const label = document.getElementById("amount-label");
+            if (e.target.value === "credit") {
+                label.textContent = "Credit Card Limit (₹)";
+            } else {
+                label.textContent = "Account Balance (₹)";
+            }
+        });
+    }
+
+    const onboardingForm = document.getElementById("onboarding-form");
+    if (onboardingForm) {
+        onboardingForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const bank = document.getElementById("setup-bank").value.trim();
+            const cardType = document.getElementById("setup-card-type").value;
+            const digits = document.getElementById("setup-card-digits").value.trim();
+            const amount = parseFloat(document.getElementById("setup-amount").value);
+
+            const config = { bank, cardType, digits, amount };
+            localStorage.setItem("pocketpulse_card_config", JSON.stringify(config));
+            
+            if (cardType === "debit") {
+                localStorage.setItem("pocketpulse_start_bal", amount);
+            } else {
+                localStorage.setItem("pocketpulse_start_bal", "0");
+            }
+
+            document.getElementById("onboarding-modal").style.display = "none";
+            renderCurrentPage();
+        });
+    }
+});
 const DEFAULT_TRANSACTIONS = [
     { id: 1, title: "Netflix", amount: 649.00, type: "expense", category: "Entertainment", date: "Jun 23" },
     { id: 2, title: "PayPal Transfer", amount: 25000.00, type: "income", category: "Salary & Freelance", date: "Jun 22" },
