@@ -316,6 +316,12 @@ main { flex: 1; }
 
 /* Responsive */
 @media (max-width: 1024px) {
+    .dashboard-grid, .stats-grid-3, .grid-2, .grid-3, .category-grid, .bar-chart-grid, .health-pulse-grid {
+        grid-template-columns: 1fr;
+    }
+    .bar-chart-grid { height: auto; }
+}
+@media (max-width: 1024px) {
     .dashboard-grid, .stats-grid-3, .grid-3, .category-grid, .bar-chart-grid, .health-pulse-grid { grid-template-columns: 1fr; }
     .bar-chart-grid { height: auto; }
 }
