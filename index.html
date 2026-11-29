@@ -3,164 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PocketPulse — Dashboard (₹)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>PocketPulse — Personal Finance & Card Management</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- First-Time Onboarding Modal -->
-<div id="onboarding-modal" class="modal-overlay" style="display: none;">
-    <div class="modal-card animate-in">
-        <h2>Welcome to PocketPulse ✨</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Let's set up your primary payment card and starting balance.</p>
-        
-        <form id="onboarding-form">
-            <div class="form-group">
-                <label for="setup-bank">Bank Name / Type</label>
-                <input type="text" id="setup-bank" placeholder="e.g., HDFC Bank, SBI" required>
-            </div>
-            <div class="form-row-2">
-                <div class="form-group">
-                    <label for="setup-card-type">Card Type</label>
-                    <select id="setup-card-type" required>
-                        <option value="debit">Debit Card</option>
-                        <option value="credit">Credit Card</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="setup-card-digits">Last 4 Digits</label>
-                    <input type="text" id="setup-card-digits" maxlength="4" placeholder="3281" required>
-                </div>
-            </div>
-            <div class="form-group" id="amount-group-container">
-                <label id="amount-label" for="setup-amount">Account Balance (₹)</label>
-                <input type="number" id="setup-amount" step="0.01" placeholder="50000" required>
-            </div>
-            <button type="submit" class="btn btn-lime" style="width: 100%; margin-top: 0.5rem;">Complete Setup</button>
-        </form>
-    </div>
-</div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    <!-- Header & Navigation -->
     <header class="site-header">
         <div class="container nav-wrapper">
             <a href="index.html" class="brand-logo">
                 <div class="logo-emblem">₹</div>
-                PocketPulse
+                <span>PocketPulse</span>
             </a>
-            <nav class="primary-nav" aria-label="Primary Navigation">
+            <nav class="primary-nav" aria-label="Main Navigation">
                 <ul>
                     <li><a href="index.html" class="active">Dashboard</a></li>
-                    <li><a href="analytics.html">Analytics &amp; Budgets</a></li>
+                    <li><a href="analytics.html">Analytics & Budgets</a></li>
                     <li><a href="history.html">History</a></li>
-                    <li><a href="tools.html">Goals &amp; Tools</a></li>
+                    <li><a href="tools.html">Goals & Tools</a></li>
                 </ul>
             </nav>
-            <a href="analytics.html" class="btn btn-lime">+ Log Entry</a>
         </div>
     </header>
 
-    <main id="main-content" class="animate-in">
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <div class="container dashboard-grid animate-in">
+            <!-- Left Column: Balance Overview & Health Pulse -->
+            <section class="balance-card">
+                <div class="balance-header">
+                    <span>Net Personal Balance</span>
+                    <h2 id="net-balance">₹0.00</h2>
+                </div>
+
+                <div class="starting-balance-box">
+                    <label for="starting-balance-input">Starting Balance (₹)</label>
+                    <input type="number" id="starting-balance-input" step="0.01" value="0">
+                </div>
+
+                <div class="mini-stats-row">
+                    <div class="mini-stat-box">
+                        <span class="stat-label">Total Inflows</span>
+                        <strong id="total-income" class="text-lime">₹0.00</strong>
+                    </div>
+                    <div class="mini-stat-box">
+                        <span class="stat-label">Total Outflows</span>
+                        <strong id="total-expense" class="text-coral">₹0.00</strong>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <a href="analytics.html" class="btn btn-lime">+ Log Entry</a>
+                    <button type="button" class="btn btn-dark" onclick="localStorage.clear(); location.reload();">Reset Setup</button>
+                </div>
+            </section>
+
+            <!-- Right Column: Wallet Showcase Card & Latest Transactions -->
+            <aside class="wallet-widget">
+                <div class="widget-top-balance">
+                    <span>Available Liquidity</span>
+                    <h3 id="widget-total-balance">₹0.00</h3>
+                </div>
+
+                <div class="lime-pocket-card">
+                    <div class="lime-card-header">
+                        <span>PocketPulse Black</span>
+                        <span>DEBIT</span>
+                    </div>
+                    <div class="lime-card-dots">
+                        <span>••••</span><span>••••</span><span>••••</span><span>3281</span>
+                    </div>
+                    <div class="lime-card-footer">
+                        <span>Available Limit / Balance</span>
+                        <strong id="card-available-balance">₹0.00</strong>
+                    </div>
+                </div>
+
+                <!-- Crisp White Sheet for Latest Transactions -->
+                <div class="tx-sheet">
+                    <div class="tx-sheet-header">
+                        <span>Latest Transactions</span>
+                        <a href="history.html" style="font-size: 0.78rem; color: #2563eb; text-decoration: none; font-weight: 700;">View All →</a>
+                    </div>
+                    <div id="transaction-list" class="tx-list-container">
+                        <!-- Populated dynamically via app.js -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Financial Health Pulse Section -->
         <div class="container">
-            <div class="dashboard-grid">
-                <!-- Left Column: Personal Balance Controls & Stats -->
-                <div class="balance-card">
-                    <div class="balance-header">
-                        <span>Net Personal Balance</span>
-                        <h2 id="net-balance">₹0.00</h2>
-                    </div>
-
-                    <div class="starting-balance-box">
-                        <label for="starting-balance-input">Starting Balance (₹):</label>
-                        <input type="text" inputmode="decimal" id="starting-balance-input" placeholder="0.00">
-                    </div>
-
-                    <div class="mini-stats-row">
-                        <div class="mini-stat-box">
-                            <span class="stat-label">Total Income</span>
-                            <strong id="total-income" class="text-lime">+₹0.00</strong>
-                        </div>
-                        <div class="mini-stat-box">
-                            <span class="stat-label">Total Expenses</span>
-                            <strong id="total-expense" class="text-lavender">-₹0.00</strong>
-                        </div>
-                    </div>
-
-                    <div class="dashboard-actions">
-                        <a href="analytics.html" class="btn btn-lime" style="width: 100%;">Go to Analytics &amp; Log Entry →</a>
-                    </div>
-                </div>
-
-                <!-- Right Column: PocketPulse Black Card + Latest Transactions Sheet -->
-                <aside class="wallet-widget" aria-label="PocketPulse Black Card & Latest Transactions">
-                    <div class="widget-top-balance">
-                        <span>Total balance</span>
-                        <h3 id="widget-total-balance">₹0.00</h3>
-                    </div>
-
-                    <div class="lime-pocket-card">
-                        <div class="lime-card-header">
-                            <span>PocketPulse Black</span>
-                            <span>VISA</span>
-                        </div>
-                        <div class="lime-card-dots">
-                            <span>••••</span>
-                            <span>••••</span>
-                            <span>••••</span>
-                            <span>3281</span>
-                        </div>
-                        <div class="lime-card-footer">
-                            <span>Balance</span>
-                            <strong id="card-available-balance">₹0.00</strong>
-                        </div>
-                    </div>
-
-                    <div class="tx-sheet">
-                        <div class="tx-sheet-header">
-                            <span>Latest Transactions</span>
-                            <button type="button" id="reset-demo-btn" class="text-btn">Reset Sample</button>
-                        </div>
-                        <div id="transaction-list" class="tx-list-container"></div>
-                    </div>
-                </aside>
+            <div class="section-heading" style="margin-top: 2rem; margin-bottom: 1rem;">
+                <span class="pill-tag">Financial Pulse</span>
+                <h2>Account Health Metrics</h2>
             </div>
-
-            <!-- Financial Health Pulse Cards -->
             <div class="health-pulse-grid">
-                <div class="pulse-card">
-                    <span>Current Savings Rate</span>
-                    <strong id="pulse-savings-rate" class="text-lime">0%</strong>
-                </div>
-                <div class="pulse-card">
-                    <span>Top Spending Category</span>
+                <article class="pulse-card">
+                    <span>SAVINGS EFFICIENCY</span>
+                    <strong id="pulse-savings-rate">0%</strong>
+                </article>
+                <article class="pulse-card">
+                    <span>PRIMARY SPEND CATEGORY</span>
                     <strong id="pulse-top-category">—</strong>
-                </div>
-                <div class="pulse-card">
-                    <span>Active Savings Goals</span>
+                </article>
+                <article class="pulse-card">
+                    <span>ACTIVE GOALS</span>
                     <strong id="pulse-goals-count">0 Milestones</strong>
-                </div>
+                </article>
             </div>
         </div>
     </main>
 
+    <!-- Compact Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-flex">
-                <div>
-                    <a href="index.html" class="brand-logo">
-                        <div class="logo-emblem">₹</div>
-                        PocketPulse
-                    </a>
-                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Free, privacy-first personal budget &amp; expense tracker in INR (₹).</p>
-                </div>
+                <a href="index.html" class="brand-logo" style="font-size: 1.1rem;">
+                    <div class="logo-emblem" style="width: 26px; height: 26px; font-size: 0.85rem;">₹</div>
+                    <span>PocketPulse</span>
+                </a>
                 <div class="footer-socials">
-                    <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
+                    <a href="https://github.com/sakshamC2007" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
                 </div>
             </div>
-            <p class="copyright">&copy; 2026 PocketPulse — Free Personal Finance Tracker.</p>
+            <div class="copyright">
+                <p>&copy; 2026 PocketPulse. Built with precision for personal finance control.</p>
+            </div>
         </div>
     </footer>
+
+    <!-- First-Time Onboarding Modal -->
+    <div id="onboarding-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card animate-in">
+            <h2>Welcome to PocketPulse ✨</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">Let's set up your primary payment card and starting balance.</p>
+            
+            <form id="onboarding-form">
+                <div class="form-group">
+                    <label for="setup-bank">Bank Name / Type</label>
+                    <input type="text" id="setup-bank" placeholder="e.g., HDFC Bank, SBI, Visa" required>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="setup-card-type">Card Type</label>
+                        <select id="setup-card-type" required>
+                            <option value="debit">Debit Card</option>
+                            <option value="credit">Credit Card</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="setup-card-digits">Last 4 Digits</label>
+                        <input type="text" id="setup-card-digits" maxlength="4" placeholder="3281" required>
+                    </div>
+                </div>
+                <div class="form-group" id="amount-group-container">
+                    <label id="amount-label" for="setup-amount">Account Balance (₹)</label>
+                    <input type="number" id="setup-amount" step="0.01" placeholder="0" required>
+                </div>
+                <button type="submit" class="btn btn-lime" style="width: 100%; margin-top: 0.25rem;">Complete Setup</button>
+            </form>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
