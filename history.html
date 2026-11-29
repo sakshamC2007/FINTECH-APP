@@ -3,46 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PocketPulse — Transaction History (₹)</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Transaction History — PocketPulse</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
     <header class="site-header">
         <div class="container nav-wrapper">
             <a href="index.html" class="brand-logo">
                 <div class="logo-emblem">₹</div>
-                PocketPulse
+                <span>PocketPulse</span>
             </a>
-            <nav class="primary-nav" aria-label="Primary Navigation">
+            <nav class="primary-nav" aria-label="Main Navigation">
                 <ul>
                     <li><a href="index.html">Dashboard</a></li>
-                    <li><a href="analytics.html">Analytics &amp; Budgets</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
                     <li><a href="history.html" class="active">History</a></li>
-                    <li><a href="tools.html">Goals &amp; Tools</a></li>
+                    <li><a href="tools.html">Budget Tools</a></li>
                 </ul>
             </nav>
-            <a href="analytics.html" class="btn btn-lime">+ Log Entry</a>
         </div>
     </header>
 
-    <main id="main-content" class="animate-in">
-        <div class="container section-block">
+    <main id="main-content">
+        <div class="container section-block animate-in">
             <div class="section-heading">
-                <span class="pill-tag">Complete Ledger</span>
+                <span class="pill-tag">Complete Financial Ledger</span>
                 <h2>Transaction History</h2>
-                <p>Review every deposit and expense you have logged in one organized table.</p>
+                <p>Filter your inflows and outflows or export your ledger to CSV.</p>
             </div>
 
             <div class="history-controls">
                 <div class="filter-tabs">
                     <button type="button" class="filter-tab active" data-filter="all">All Entries</button>
-                    <button type="button" class="filter-tab" data-filter="income">Deposits (+)</button>
+                    <button type="button" class="filter-tab" data-filter="income">Income (+)</button>
                     <button type="button" class="filter-tab" data-filter="expense">Expenses (-)</button>
                 </div>
-                <button type="button" id="export-csv-btn" class="btn btn-dark">Export CSV</button>
+                <div style="display: flex; gap: 0.75rem;">
+                    <a href="index.html" class="btn btn-dark">← Back to Dashboard</a>
+                    <button type="button" id="export-csv-btn" class="btn btn-lime">Export CSV</button>
+                </div>
             </div>
 
             <div class="table-responsive">
@@ -64,21 +64,14 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <div class="footer-flex">
-                <div>
-                    <a href="index.html" class="brand-logo">
-                        <div class="logo-emblem">₹</div>
-                        PocketPulse
-                    </a>
-                    <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">Free, privacy-first personal budget &amp; expense tracker in INR (₹).</p>
-                </div>
-                <div class="footer-socials">
-                    <a href="https://github.com" target="_blank" rel="noopener" class="social-pill">GitHub</a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill">LinkedIn</a>
-                </div>
+        <div class="container footer-flex">
+            <div class="copyright">
+                <p>&copy; 2026 PocketPulse. Precision Finance.</p>
             </div>
-            <p class="copyright">&copy; 2026 PocketPulse — Free Personal Finance Tracker.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/sakshamC2007" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+            </div>
         </div>
     </footer>
 
