@@ -8,8 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
     <!-- Header & Navigation -->
     <header class="site-header">
         <div class="container nav-wrapper">
@@ -20,9 +18,9 @@
             <nav class="primary-nav" aria-label="Main Navigation">
                 <ul>
                     <li><a href="index.html" class="active">Dashboard</a></li>
-                    <li><a href="analytics.html">Analytics & Budgets</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
                     <li><a href="history.html">History</a></li>
-                    <li><a href="tools.html">Goals & Tools</a></li>
+                    <li><a href="tools.html">Budget Tools</a></li>
                 </ul>
             </nav>
         </div>
@@ -31,7 +29,7 @@
     <!-- Main Content Area -->
     <main id="main-content">
         <div class="container dashboard-grid animate-in">
-            <!-- Left Column: Balance Overview & Health Pulse -->
+            <!-- Left Column: Balance Overview -->
             <section class="balance-card">
                 <div class="balance-header">
                     <span>Net Personal Balance</span>
@@ -55,7 +53,7 @@
                 </div>
 
                 <div class="dashboard-actions">
-                    <a href="analytics.html" class="btn btn-lime">+ Log Entry</a>
+                    <a href="analytics.html" class="btn btn-lime">Add Transaction</a>
                     <button type="button" class="btn btn-dark" onclick="localStorage.clear(); location.reload();">Reset Setup</button>
                 </div>
             </section>
@@ -85,7 +83,7 @@
                 <div class="tx-sheet">
                     <div class="tx-sheet-header">
                         <span>Latest Transactions</span>
-                        <a href="history.html" style="font-size: 0.78rem; color: #2563eb; text-decoration: none; font-weight: 700;">View All →</a>
+                        <a href="history.html" style="font-size: 0.75rem; color: #2563eb; text-decoration: none; font-weight: 700;">View All →</a>
                     </div>
                     <div id="transaction-list" class="tx-list-container">
                         <!-- Populated dynamically via app.js -->
@@ -94,9 +92,9 @@
             </aside>
         </div>
 
-        <!-- Financial Health Pulse Section -->
+        <!-- Financial Health Pulse Section (Horizontal Grid) -->
         <div class="container">
-            <div class="section-heading" style="margin-top: 2rem; margin-bottom: 1rem;">
+            <div class="section-heading" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
                 <span class="pill-tag">Financial Pulse</span>
                 <h2>Account Health Metrics</h2>
             </div>
@@ -117,21 +115,15 @@
         </div>
     </main>
 
-    <!-- Compact Footer -->
+    <!-- Ultra-Compact Footer -->
     <footer class="site-footer">
-        <div class="container">
-            <div class="footer-flex">
-                <a href="index.html" class="brand-logo" style="font-size: 1.1rem;">
-                    <div class="logo-emblem" style="width: 26px; height: 26px; font-size: 0.85rem;">₹</div>
-                    <span>PocketPulse</span>
-                </a>
-                <div class="footer-socials">
-                    <a href="https://github.com/sakshamC2007" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
-                </div>
-            </div>
+        <div class="container footer-flex">
             <div class="copyright">
-                <p>&copy; 2026 PocketPulse. Built with precision for personal finance control.</p>
+                <p>&copy; 2026 PocketPulse. Precision Finance.</p>
+            </div>
+            <div class="footer-socials">
+                <a href="https://github.com/sakshamC2007" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
             </div>
         </div>
     </footer>
@@ -140,7 +132,7 @@
     <div id="onboarding-modal" class="modal-overlay" style="display: none;">
         <div class="modal-card animate-in">
             <h2>Welcome to PocketPulse ✨</h2>
-            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">Let's set up your primary payment card and starting balance.</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.1rem;">Set up your primary payment card and starting balance.</p>
             
             <form id="onboarding-form">
                 <div class="form-group">
@@ -164,7 +156,7 @@
                     <label id="amount-label" for="setup-amount">Account Balance (₹)</label>
                     <input type="number" id="setup-amount" step="0.01" placeholder="0" required>
                 </div>
-                <button type="submit" class="btn btn-lime" style="width: 100%; margin-top: 0.25rem;">Complete Setup</button>
+                <button type="submit" class="btn btn-lime" style="width: 100%; margin-top: 0.2rem;">Complete Setup</button>
             </form>
         </div>
     </div>
