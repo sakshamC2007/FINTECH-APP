@@ -1,80 +1,8 @@
-// Data & State Management (Shared across index.html, analytics.html, history.html, tools.html)
-// Check if user card setup exists
-function checkOnboarding() {
-    const cardData = localStorage.getItem("pocketpulse_card_config");
-    const modal = document.getElementById("onboarding-modal");
-    if (!cardData && modal) {
-        modal.style.display = "flex";
-    }
-}
-
-// Toggle label text based on Credit vs Debit selection inside modal
-document.addEventListener("DOMContentLoaded", () => {
-    checkOnboarding();
-
-    const cardTypeSelect = document.getElementById("setup-card-type");
-    if (cardTypeSelect) {
-        cardTypeSelect.addEventListener("change", (e) => {
-            const label = document.getElementById("amount-label");
-            if (e.target.value === "credit") {
-                label.textContent = "Credit Card Limit (₹)";
-            } else {
-                label.textContent = "Account Balance (₹)";
-            }
-        });
-    }
-
-    const onboardingForm = document.getElementById("onboarding-form");
-    if (onboardingForm) {
-        onboardingForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const bank = document.getElementById("setup-bank").value.trim();
-            const cardType = document.getElementById("setup-card-type").value;
-            const digits = document.getElementById("setup-card-digits").value.trim();
-            const amount = parseFloat(document.getElementById("setup-amount").value);
-
-            const config = { bank, cardType, digits, amount };
-            localStorage.setItem("pocketpulse_card_config", JSON.stringify(config));
-            
-            if (cardType === "debit") {
-                localStorage.setItem("pocketpulse_start_bal", amount);
-            } else {
-                localStorage.setItem("pocketpulse_start_bal", "0");
-            }
-
-            document.getElementById("onboarding-modal").style.display = "none";
-            renderCurrentPage();
-        });
-    }
-});
-const DEFAULT_TRANSACTIONS = [
-    { id: 1, title: "Netflix", amount: 649.00, type: "expense", category: "Entertainment", date: "Jun 23" },
-    { id: 2, title: "PayPal Transfer", amount: 25000.00, type: "income", category: "Salary & Freelance", date: "Jun 22" },
-    { id: 3, title: "Monthly Salary", amount: 65000.00, type: "income", category: "Salary & Freelance", date: "Nov 01" },
-    { id: 4, title: "Children's School Fees", amount: 8500.00, type: "expense", category: "Family & Kids", date: "Nov 12" },
-    { id: 5, title: "Weekly Groceries", amount: 4500.00, type: "expense", category: "Food & Groceries", date: "Nov 10" }
-];
-
-const DEFAULT_GOALS = [
-    { id: 101, name: "Emergency Fund (6 Mos)", saved: 45000, target: 120000 },
-    { id: 102, name: "Children's Education Fund", saved: 25000, target: 75000 },
-    { id: 103, name: "Family Vacation", saved: 18000, target: 50000 }
-];
-
-const IDEAL_LIMITS = {
-    "Food & Groceries": 15000,
-    "Housing & Utilities": 25000,
-    "Family & Kids": 12000,
-    "Entertainment": 5000,
-    "Transport": 6000,
-    "Savings & Investments": 15000
-};
-
+// Data & State Management (Starts completely empty for new users)
 function getTransactions() {
     const stored = localStorage.getItem("pocketpulse_tx");
     if (!stored) {
-        localStorage.setItem("pocketpulse_tx", JSON.stringify(DEFAULT_TRANSACTIONS));
-        return DEFAULT_TRANSACTIONS;
+        return []; // Starts empty! No predefined sample data.
     }
     return JSON.parse(stored);
 }
@@ -87,8 +15,7 @@ function saveTransactions(list) {
 function getGoals() {
     const stored = localStorage.getItem("pocketpulse_goals");
     if (!stored) {
-        localStorage.setItem("pocketpulse_goals", JSON.stringify(DEFAULT_GOALS));
-        return DEFAULT_GOALS;
+        return []; // Starts empty!
     }
     return JSON.parse(stored);
 }
@@ -100,7 +27,7 @@ function saveGoals(list) {
 
 function getStartingBalance() {
     const stored = localStorage.getItem("pocketpulse_start_bal");
-    return stored !== null ? parseFloat(stored) : 50000;
+    return stored !== null ? parseFloat(stored) : 0;
 }
 
 function updateStartingBalance(val) {
@@ -116,10 +43,34 @@ function formatINR(num) {
 
 let currentHistoryFilter = 'all';
 
+// Onboarding Check
+function checkOnboarding() {
+    const cardData = localStorage.getItem("pocketpulse_card_config");
+    const modal = document.getElementById("onboarding-modal");
+    if (!cardData && modal) {
+        modal.style.display = "flex";
+    }
+}
+
 // 1. Render Dashboard (index.html)
 function renderDashboard() {
     const netBalanceEl = document.getElementById("net-balance");
     if (!netBalanceEl) return;
+
+    // Apply custom bank configuration to the PocketPulse Black card
+    const configStored = localStorage.getItem("pocketpulse_card_config");
+    if (configStored) {
+        const cardConfig = JSON.parse(configStored);
+        const cardHeaderSpan = document.querySelector(".lime-card-header span:first-child");
+        const cardTypeSpan = document.querySelector(".lime-card-header span:last-child");
+        const cardDotsSpan = document.querySelector(".lime-card-dots");
+
+        if (cardHeaderSpan) cardHeaderSpan.textContent = cardConfig.bank;
+        if (cardTypeSpan) cardTypeSpan.textContent = cardConfig.cardType.toUpperCase();
+        if (cardDotsSpan) {
+            cardDotsSpan.innerHTML = `<span>••••</span><span>••••</span><span>••••</span><span>${cardConfig.digits}</span>`;
+        }
+    }
 
     const transactions = getTransactions();
     const startBal = getStartingBalance();
@@ -141,7 +92,7 @@ function renderDashboard() {
     const widgetBal = document.getElementById("widget-total-balance");
     const cardBal = document.getElementById("card-available-balance");
     if (widgetBal) widgetBal.textContent = formatINR(net);
-    if (cardBal) cardBal.textContent = formatINR(Math.max(0, net));
+    if (cardBal) cardBal.textContent = formatINR(net);
 
     document.getElementById("total-income").textContent = "+" + formatINR(income);
     document.getElementById("total-expense").textContent = "-" + formatINR(expense);
@@ -206,6 +157,15 @@ function renderAnalytics() {
     const categoryTotals = {};
     const categoryDescriptions = {};
 
+    const IDEAL_LIMITS = {
+        "Food & Groceries": 15000,
+        "Housing & Utilities": 25000,
+        "Family & Kids": 12000,
+        "Entertainment": 5000,
+        "Transport": 6000,
+        "Savings & Investments": 15000
+    };
+
     Object.keys(IDEAL_LIMITS).forEach(cat => {
         categoryTotals[cat] = 0;
         categoryDescriptions[cat] = [];
@@ -237,7 +197,7 @@ function renderAnalytics() {
             ? `You have retained ${formatINR(Math.max(0, income - expense))} out of ${formatINR(income)} logged income.`
             : "Add income entries above to compute your live savings percentage.";
 
-    renderSpendChart(categoryTotals);
+    renderSpendChart(categoryTotals, IDEAL_LIMITS);
 
     const gridEl = document.getElementById("category-breakdown-grid");
     if (gridEl) {
@@ -281,7 +241,7 @@ function renderAnalytics() {
     }
 }
 
-function renderSpendChart(categoryTotals) {
+function renderSpendChart(categoryTotals, IDEAL_LIMITS) {
     const chartArea = document.getElementById("chart-area");
     if (!chartArea) return;
 
@@ -363,6 +323,11 @@ function renderGoals() {
     if (!goalsGrid) return;
 
     const goals = getGoals();
+    if (goals.length === 0) {
+        goalsGrid.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1;">No savings goals created yet. Add one above!</p>`;
+        return;
+    }
+
     goalsGrid.innerHTML = goals.map(g => {
         const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
         return `
@@ -403,25 +368,44 @@ function renderCurrentPage() {
 
 // Attach Event Listeners on DOMContentLoaded
 document.addEventListener("DOMContentLoaded", () => {
-    if (localStorage.getItem("pocketpulse_start_bal") === null) {
-        localStorage.setItem("pocketpulse_start_bal", "50000");
+    checkOnboarding();
+
+    // Onboarding Card Type Dynamic Label
+    const cardTypeSelect = document.getElementById("setup-card-type");
+    if (cardTypeSelect) {
+        cardTypeSelect.addEventListener("change", (e) => {
+            const label = document.getElementById("amount-label");
+            if (e.target.value === "credit") {
+                label.textContent = "Credit Card Limit (₹)";
+            } else {
+                label.textContent = "Account Balance (₹)";
+            }
+        });
+    }
+
+    // Onboarding Form Submit
+    const onboardingForm = document.getElementById("onboarding-form");
+    if (onboardingForm) {
+        onboardingForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const bank = document.getElementById("setup-bank").value.trim();
+            const cardType = document.getElementById("setup-card-type").value;
+            const digits = document.getElementById("setup-card-digits").value.trim();
+            const amount = parseFloat(document.getElementById("setup-amount").value);
+
+            const config = { bank, cardType, digits, amount };
+            localStorage.setItem("pocketpulse_card_config", JSON.stringify(config));
+            localStorage.setItem("pocketpulse_start_bal", amount);
+
+            document.getElementById("onboarding-modal").style.display = "none";
+            renderCurrentPage();
+        });
     }
 
     // Starting Balance Input (Dashboard)
     const startInput = document.getElementById("starting-balance-input");
     if (startInput) {
         startInput.addEventListener("change", (e) => updateStartingBalance(e.target.value));
-    }
-
-    // Reset Sample Data Button (Dashboard)
-    const resetBtn = document.getElementById("reset-demo-btn");
-    if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-            localStorage.setItem("pocketpulse_tx", JSON.stringify(DEFAULT_TRANSACTIONS));
-            localStorage.setItem("pocketpulse_goals", JSON.stringify(DEFAULT_GOALS));
-            localStorage.setItem("pocketpulse_start_bal", "50000");
-            renderCurrentPage();
-        });
     }
 
     // Transaction Form (Analytics)
