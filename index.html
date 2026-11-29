@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Goals & Budget Tools — PocketPulse</title>
+    <title>PocketPulse — Personal Finance & Card Management</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -16,93 +16,94 @@
             </a>
             <nav class="primary-nav" aria-label="Main Navigation">
                 <ul>
-                    <li><a href="index.html">Dashboard</a></li>
-                    <li><a href="index.html">Analytics</a></li>
-                    <li><a href="index.html">History</a></li>
-                    <li><a href="index.html" class="active">Budget Tools</a></li>
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="tools.html">Budget Tools</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="main-content">
-        <div class="container section-block animate-in">
-            <div class="section-heading">
-                <span class="pill-tag">Calculators & Milestones</span>
-                <h2>Financial Strategy & Savings Tools</h2>
-                <p>Simulate popular budgeting frameworks and track your custom savings goals.</p>
-            </div>
-
-            <!-- Added proper gap container between tools -->
-            <div class="grid-2" style="gap: 2.5rem; margin-bottom: 3.5rem;">
-                <!-- Multi-Rule Budget Calculator -->
-                <section class="form-wrapper">
-                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Multi-Rule Allocation Calculator</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Select your preferred budgeting model and test your monthly distribution.</p>
-                    
-                    <form id="budget-calc-form">
-                        <div class="form-group">
-                            <label for="monthly-income-input">Monthly Income (₹)</label>
-                            <input type="number" id="monthly-income-input" placeholder="e.g. 50000" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="budget-model-select">Budgeting Rule Model</label>
-                            <select id="budget-model-select">
-                                <option value="50-30-20">50 / 30 / 20 Rule (Balanced)</option>
-                                <option value="70-20-10">70 / 20 / 10 Rule (Growth & Living)</option>
-                                <option value="60-20-20">60 / 20 / 20 Rule (Aggressive Savings)</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-lime" style="width: 100%;">Calculate Breakdown</button>
-                    </form>
-
-                    <div class="split-results">
-                        <div class="split-item">
-                            <span id="label-bucket-1" style="font-weight: 600;">Needs (50%):</span>
-                            <strong id="split-needs" class="text-white">₹0.00</strong>
-                        </div>
-                        <div class="split-item">
-                            <span id="label-bucket-2" style="font-weight: 600;">Wants (30%):</span>
-                            <strong id="split-wants" class="text-lavender">₹0.00</strong>
-                        </div>
-                        <div class="split-item">
-                            <span id="label-bucket-3" style="font-weight: 600;">Savings & Investments (20%):</span>
-                            <strong id="split-savings" class="text-lime">₹0.00</strong>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Savings Goal Creator -->
-                <section class="form-wrapper">
-                    <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Add Savings Milestone</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Create a target goal to track your progress over time.</p>
-                    
-                    <form id="goal-form">
-                        <div class="form-group">
-                            <label for="goal-name">Milestone Title</label>
-                            <input type="text" id="goal-name" placeholder="e.g., Emergency Fund, New Laptop" required>
-                        </div>
-                        <div class="form-row-2">
-                            <div class="form-group">
-                                <label for="goal-saved">Current Saved (₹)</label>
-                                <input type="number" id="goal-saved" placeholder="5000" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="goal-target">Target Goal (₹)</label>
-                                <input type="number" id="goal-target" placeholder="50000" required>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-lavender" style="width: 100%;">Create Milestone</button>
-                    </form>
-                </section>
-            </div>
-
-            <!-- Active Goals List with Non-Blank Empty State -->
-            <div style="margin-top: 2rem;">
-                <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem;">Your Savings Milestones</h3>
-                <div id="goals-grid" class="grid-3">
-                    <!-- Populated dynamically via app.js -->
+        <div class="container dashboard-grid animate-in">
+            <section class="balance-card">
+                <div class="balance-header">
+                    <span>Net Personal Balance</span>
+                    <h2 id="net-balance">₹0.00</h2>
                 </div>
+
+                <div class="starting-balance-box">
+                    <label for="starting-balance-input">Starting Balance (₹)</label>
+                    <input type="number" id="starting-balance-input" step="0.01" value="0">
+                </div>
+
+                <div class="mini-stats-row">
+                    <div class="mini-stat-box">
+                        <span class="stat-label">Total Inflows</span>
+                        <strong id="total-income" class="text-lime">₹0.00</strong>
+                    </div>
+                    <div class="mini-stat-box">
+                        <span class="stat-label">Total Outflows</span>
+                        <strong id="total-expense" class="text-coral">₹0.00</strong>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <a href="analytics.html" class="btn btn-lime">Add Transaction</a>
+                    <button type="button" class="btn btn-dark" onclick="openOnboardingModal()">Manage Card</button>
+                    <button type="button" class="btn btn-dark" style="color: var(--accent-coral);" onclick="localStorage.clear(); location.reload();">Reset All</button>
+                </div>
+            </section>
+
+            <aside class="wallet-widget">
+                <div class="widget-top-balance">
+                    <span>Available Liquidity</span>
+                    <h3 id="widget-total-balance">₹0.00</h3>
+                </div>
+
+                <div class="lime-pocket-card">
+                    <div class="lime-card-header">
+                        <span id="card-bank-name">PocketPulse Black</span>
+                        <span id="card-type-label">DEBIT</span>
+                    </div>
+                    <div class="lime-card-dots">
+                        <span>••••</span><span>••••</span><span>••••</span><span id="card-digits-label">3281</span>
+                    </div>
+                    <div class="lime-card-footer">
+                        <span>Available Limit / Balance</span>
+                        <strong id="card-available-balance">₹0.00</strong>
+                    </div>
+                </div>
+
+                <div class="tx-sheet">
+                    <div class="tx-sheet-header">
+                        <span>Latest Transactions</span>
+                        <a href="history.html" style="font-size: 0.75rem; color: #2563eb; text-decoration: none; font-weight: 700;">View All →</a>
+                    </div>
+                    <div id="transaction-list" class="tx-list-container"></div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="container">
+            <div class="section-heading" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">
+                <span class="pill-tag">Financial Pulse</span>
+                <h2>Account Health Metrics</h2>
+            </div>
+            <div class="health-pulse-grid">
+                <article class="pulse-card">
+                    <span>SAVINGS EFFICIENCY</span>
+                    <strong id="pulse-savings-rate">0%</strong>
+                </article>
+                <article class="pulse-card">
+                    <span>PRIMARY SPEND CATEGORY</span>
+                    <strong id="pulse-top-category">—</strong>
+                </article>
+                <article class="pulse-card">
+                    <span>ACTIVE GOALS</span>
+                    <strong id="pulse-goals-count">0 Milestones</strong>
+                </article>
             </div>
         </div>
     </main>
@@ -118,6 +119,41 @@
             </div>
         </div>
     </footer>
+
+    <div id="onboarding-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card animate-in">
+            <h2>Card & Bank Setup ✨</h2>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.1rem;">Configure your primary payment card and starting balance.</p>
+            
+            <form id="onboarding-form">
+                <div class="form-group">
+                    <label for="setup-bank">Bank Name / Type</label>
+                    <input type="text" id="setup-bank" placeholder="e.g., HDFC Bank, SBI, Visa" required>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="setup-card-type">Card Type</label>
+                        <select id="setup-card-type" required>
+                            <option value="debit">Debit Card</option>
+                            <option value="credit">Credit Card</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="setup-card-digits">Last 4 Digits</label>
+                        <input type="text" id="setup-card-digits" maxlength="4" placeholder="3281" required>
+                    </div>
+                </div>
+                <div class="form-group" id="amount-group-container">
+                    <label id="amount-label" for="setup-amount">Account Balance (₹)</label>
+                    <input type="number" id="setup-amount" step="0.01" placeholder="0" required>
+                </div>
+                <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+                    <button type="submit" class="btn btn-lime" style="flex: 1;">Save Configuration</button>
+                    <button type="button" class="btn btn-dark" onclick="closeOnboardingModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
